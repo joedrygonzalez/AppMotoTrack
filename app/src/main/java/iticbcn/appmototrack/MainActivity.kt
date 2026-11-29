@@ -5,7 +5,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-
+import iticbcn.appmototrack.fragments.EditMotorcycleFragment
 import iticbcn.appmototrack.fragments.MotorcycleFragment
 import iticbcn.appmototrack.fragments.RemindersFragment
 import iticbcn.appmototrack.fragments.StatsFragment
@@ -76,6 +76,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun selectFragment(fragment: Fragment, selected: Int) {
+
+        // Si es el formulario de edición, abrirlo como menú inferior
+        if (fragment is EditMotorcycleFragment) {
+            fragment.show(supportFragmentManager, "EditMotorcycle")
+            return
+        }
+
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragmentContainer, fragment)
             .commit()

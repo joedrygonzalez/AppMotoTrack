@@ -39,7 +39,7 @@ class MotorcycleFragment : Fragment() {
 
         // Botón de edición
         view.findViewById<CardView>(R.id.CV_edit)?.setOnClickListener {
-            EditMotorcycleFragment().show(parentFragmentManager, "EditMotorcycle")
+            (activity as? MainActivity)?.selectFragment(EditMotorcycleFragment(), -1)
         }
 
         // Recordatorios

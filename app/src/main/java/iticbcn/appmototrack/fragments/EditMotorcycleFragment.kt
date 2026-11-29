@@ -9,8 +9,33 @@ import android.widget.EditText
 import android.widget.Button
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import iticbcn.appmototrack.R
+import iticbcn.appmototrack.MainActivity
+import iticbcn.appmototrack.fragments.MotorcycleFragment
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.view.WindowManager
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import android.widget.FrameLayout
 
 class EditMotorcycleFragment : BottomSheetDialogFragment() {
+
+    override fun onStart() {
+        super.onStart()
+
+        dialog?.window?.apply {
+            setLayout(
+                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.WRAP_CONTENT
+            )
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        }
+
+        (dialog as? BottomSheetDialog)?.behavior?.apply {
+            state = BottomSheetBehavior.STATE_EXPANDED
+            skipCollapsed = true
+        }
+    }
 
     private val preferences by lazy {
         requireContext().getSharedPreferences(
