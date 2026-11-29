@@ -25,10 +25,10 @@ class SignViewModel(application: Application) : AndroidViewModel(application) {
 
             is ResultadoValidacion.Exitoso -> {
                 if (UsuarioRepository.exist(email)) {
-                    _estado.value = EstadoSign.Error(context.getString(R.string.ErrEmailExist))
+                    val mensajeError = getApplication<Application>().getString(R.string.ErrEmailExist)
+                    _estado.value = EstadoSign.Error(mensajeError)
                 } else {
                     UsuarioRepository.sign(User(user.trim(), email.trim(), password))
-                    _estado.value = EstadoSign.Error(email.trim()) // wait, Exitoso(email)
                     _estado.value = EstadoSign.Exitoso(email.trim())
                 }
             }

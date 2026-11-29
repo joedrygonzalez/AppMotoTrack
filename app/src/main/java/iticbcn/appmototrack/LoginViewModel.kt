@@ -1,9 +1,9 @@
 package iticbcn.appmototrack
 
-// LoginViewModel.kt
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
 import iticbcn.appmototrack.models.User
 
 sealed class EstadoLogin {
@@ -11,14 +11,15 @@ sealed class EstadoLogin {
     data class Error(val mensaje: String) : EstadoLogin()
 }
 
-class LoginViewModel : ViewModel() {
+class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _estado = MutableLiveData<EstadoLogin>()
     val estado: LiveData<EstadoLogin> = _estado
 
     fun iniciarSesion(email: String, password: String) {
         if (email.isBlank() || password.isBlank()) {
-            _estado.value = EstadoLogin.Error("Completa todos los campos")
+            val mensajeError = getApplication<Application>().getString(R.string.ErrIncompleteFields)
+            _estado.value = EstadoLogin.Error(mensajeError)
             return
         }
 
@@ -26,7 +27,8 @@ class LoginViewModel : ViewModel() {
         _estado.value = if (usuario != null) {
             EstadoLogin.Exitoso(usuario)
         } else {
-            EstadoLogin.Error("Correo o contraseña incorrectos")
+            val mensajeError = getApplication<Application>().getString(R.string.ErrPassEmailIncorrect)
+            EstadoLogin.Error(mensajeError)
         }
     }
 }

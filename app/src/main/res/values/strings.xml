@@ -104,4 +104,9 @@
     <string name="ErrPassMatch">The passwords do not match.</string>
     <string name="ErrPassChar">The password must contain at least one special character.</string>
     <string name="ErrPassDigit">The password must contain at least one number.</string>
+    <string name="ErrEmailExist">This email is already registered</string>
+    <string name="ErrPassEmailIncorrect">Incorrect email or password.</string>
+    <string name="ErrIncompleteFields">Fill in all the fields.</string>
+    <string name="AccountCreate">Account created.</string>
+    <string name="LoginSuccess">Login successful.</string>
 </resources>

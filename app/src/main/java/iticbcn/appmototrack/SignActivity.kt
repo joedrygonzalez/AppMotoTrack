@@ -8,10 +8,13 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 
 class SignActivity : AppCompatActivity() {
+    private val viewModel: SignViewModel by viewModels()
     private lateinit var textLogin: TextView
     private lateinit var user: EditText
     private lateinit var email: EditText
@@ -27,13 +30,33 @@ class SignActivity : AppCompatActivity() {
         setContentView(R.layout.activity_sign)
         initComponents()
         initListeners()
+        initObservers()
+    }
+
+    // Observadores del ViewModel
+    private fun initObservers() {
+        viewModel.estado.observe(this) { estado ->
+            when (estado) {
+                is EstadoSign.Exitoso -> {
+                    Toast.makeText(this, getString(R.string.AccountCreate), Toast.LENGTH_SHORT).show()
+                    navigateToResult(MainActivity::class.java, user.text.toString(), password.text.toString(), estado.email)
+                }
+                is EstadoSign.Error -> {
+                    Toast.makeText(this, estado.mensaje, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
     }
 
     // Eventos de los botones
     private fun initListeners() {
         btnSign.setOnClickListener {
-
-            navigateToResult(MainActivity::class.java, user.text.toString(), password.text.toString(), email.text.toString())
+            viewModel.sign(
+                user.text.toString(),
+                email.text.toString(),
+                password.text.toString(),
+                confirmPassword.text.toString()
+            )
         }
 
         textLogin.setOnClickListener {

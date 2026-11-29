@@ -82,5 +82,10 @@
     <string name="ErrPassMatch">Les contrasenyes no coincideixen.</string>
     <string name="ErrPassChar">La contrasenya ha de tenir com a mínim un caràcter especial.</string>
     <string name="ErrPassDigit">La contrasenya ha de tenir com a mínim un número.</string>
+    <string name="ErrEmailExist">Aquest correu ja està registrat</string>
+    <string name="ErrPassEmailIncorrect">Correu o contrasenya incorrectes.</string>
+    <string name="ErrIncompleteFields">Completa tots els camps.</string>
+    <string name="AccountCreate">Compte creat.</string>
+    <string name="LoginSuccess">Inici de sessió reeixit.</string>
 
 </resources>
