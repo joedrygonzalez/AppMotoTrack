@@ -11,6 +11,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 class IniciActivity : AppCompatActivity() {
     private lateinit var btnSign: Button
     private lateinit var btnLogin: Button
+    private lateinit var btnFast: Button
     // Variable per controlar si les dades han estat carregades:
     // private var dadesCarregades = false
 
@@ -30,6 +31,7 @@ class IniciActivity : AppCompatActivity() {
     }
 
     private fun initComponents() {
+        btnFast = findViewById(R.id.btn_fastAccess)
         btnSign = findViewById(R.id.btn_sign)
         btnLogin = findViewById(R.id.btn_login)
     }
@@ -40,6 +42,9 @@ class IniciActivity : AppCompatActivity() {
         }
         btnSign.setOnClickListener {
             navigateToResult(SignActivity::class.java)
+        }
+        btnFast.setOnClickListener {
+            navigateToResult(MainActivity::class.java)
         }
     }
 
