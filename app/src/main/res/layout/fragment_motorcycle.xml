@@ -10,56 +10,18 @@
 
     <!-- IMG CARD -->
 
-    <com.google.android.material.imageview.ShapeableImageView
+    <!-- Change Motorcycle -->
+
+    <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/MotoSlideImg"
         android:layout_width="0dp"
         android:layout_height="230dp"
         android:contentDescription="@string/motorcycle"
-        android:scaleType="centerCrop"
-        android:src="@drawable/r1_sample_img"
-        app:srcCompat="@drawable/r1_sample_img"
+        android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:shapeAppearanceOverlay="@style/FondoRedondeado" />
-
-    <!-- Change Motorcycle -->
-
-    <androidx.appcompat.widget.LinearLayoutCompat
-        android:id="@+id/layoutChangeMotorcycle"
-        android:layout_width="100dp"
-        android:layout_height="35dp"
-        android:layout_marginStart="35dp"
-        android:layout_marginTop="15dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/CV_ChangeMotorcycle"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:cardCornerRadius="16dp">
-
-            <LinearLayout
-                android:id="@+id/IconMenuChange"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:text="@string/change"
-                    app:drawableStartCompat="@drawable/ic_change"
-                    app:drawableTint="?attr/colorOnSurfaceVariant" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-    </androidx.appcompat.widget.LinearLayoutCompat>
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Scrollable Body Content -->
     <androidx.core.widget.NestedScrollView

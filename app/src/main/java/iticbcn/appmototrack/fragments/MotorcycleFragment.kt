@@ -5,9 +5,12 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.viewpager2.widget.ViewPager2
+import iticbcn.appmototrack.adapters.MotorcycleSlideAdapter
 import androidx.cardview.widget.CardView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
+import iticbcn.appmototrack.utils.MotorcycleStorage
 import iticbcn.appmototrack.MainActivity
 import iticbcn.appmototrack.R
 import iticbcn.appmototrack.adapters.RemindersAdapter
@@ -31,6 +34,24 @@ class MotorcycleFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // Slideshow de imágenes de la moto
+
+        val motorcycleSlider = view.findViewById<ViewPager2>(R.id.MotoSlideImg)
+
+        val motorcycleImages = listOf(
+            R.drawable.r1_sample_img,
+            R.drawable.sample_sport
+        )
+
+        updateMotorcycleSlider(view)
+
+        parentFragmentManager.setFragmentResultListener(
+            "motorcyclesUpdated",
+            viewLifecycleOwner
+        ) { _, _ ->
+            updateMotorcycleSlider(view)
+        }
 
         // Botón de ayuda
         view.findViewById<CardView>(R.id.CV_help)?.setOnClickListener {
@@ -105,4 +126,24 @@ class MotorcycleFragment : Fragment() {
                 .text = preferences.getString("frontBrakeKm", "").takeUnless { it.isNullOrBlank() } ?: "- - - -"
         }
     }
+
+
+    private fun updateMotorcycleSlider(view: View) {
+        val motorcycleSlider =
+            view.findViewById<ViewPager2>(R.id.MotoSlideImg)
+
+        val motorcycles = MotorcycleStorage.getMotorcycles(
+            requireContext()
+        )
+
+        motorcycleSlider.adapter = MotorcycleSlideAdapter(motorcycles) {
+            AddMotorcycleFragment().show(
+                parentFragmentManager,
+                "AddMotorcycle"
+            )
+        }
+
+        motorcycleSlider.setCurrentItem(0, false)
+    }
+
 }
