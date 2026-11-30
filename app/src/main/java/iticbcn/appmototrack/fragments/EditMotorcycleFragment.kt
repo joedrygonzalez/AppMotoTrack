@@ -11,30 +11,36 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import iticbcn.appmototrack.R
 import iticbcn.appmototrack.MainActivity
 import iticbcn.appmototrack.fragments.MotorcycleFragment
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.view.WindowManager
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import android.widget.FrameLayout
 
+
 class EditMotorcycleFragment : BottomSheetDialogFragment() {
 
     override fun onStart() {
+
         super.onStart()
+        android.util.Log.d("EDIT_MENU", "onStart ejecutado")
+        val bottomSheetDialog = dialog as? BottomSheetDialog ?: return
 
-        dialog?.window?.apply {
-            setLayout(
-                WindowManager.LayoutParams.MATCH_PARENT,
-                WindowManager.LayoutParams.WRAP_CONTENT
-            )
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        }
+        val bottomSheet = bottomSheetDialog.findViewById<FrameLayout>(
+            com.google.android.material.R.id.design_bottom_sheet
+        ) ?: return
 
-        (dialog as? BottomSheetDialog)?.behavior?.apply {
-            state = BottomSheetBehavior.STATE_EXPANDED
+        bottomSheet.layoutParams.height = ViewGroup.LayoutParams.WRAP_CONTENT
+        bottomSheet.requestLayout()
+
+        BottomSheetBehavior.from(bottomSheet).apply {
+            isFitToContents = true
             skipCollapsed = true
+            state = BottomSheetBehavior.STATE_EXPANDED
         }
+
+        bottomSheetDialog.window?.setSoftInputMode(
+            WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+        )
     }
 
     private val preferences by lazy {
@@ -49,6 +55,7 @@ class EditMotorcycleFragment : BottomSheetDialogFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+        android.util.Log.d("EDIT_MENU", "onViewCreated ejecutado")
         return inflater.inflate(
             R.layout.fragment_edit_motorcycle,
             container,
@@ -99,6 +106,7 @@ class EditMotorcycleFragment : BottomSheetDialogFragment() {
         // Cancelar
         view.findViewById<Button>(R.id.btnCancelMotorcycle)
             .setOnClickListener {
+                android.util.Log.d("EDIT_MENU", "Pulsado cancelar")
                 dismiss()
             }
     }

@@ -12,6 +12,7 @@ import iticbcn.appmototrack.fragments.StatsFragment
 import iticbcn.appmototrack.fragments.HomeFragment
 import iticbcn.appmototrack.fragments.SettingsFragment
 
+
 class MainActivity : AppCompatActivity() {
     private lateinit var buttons: Array<LinearLayout>
     private lateinit var icons: Array<TextView>
@@ -79,7 +80,11 @@ class MainActivity : AppCompatActivity() {
 
         // Si es el formulario de edición, abrirlo como menú inferior
         if (fragment is EditMotorcycleFragment) {
-            fragment.show(supportFragmentManager, "EditMotorcycle")
+            if (!supportFragmentManager.isStateSaved &&
+                supportFragmentManager.findFragmentByTag("EditMotorcycle") == null
+            ) {
+                fragment.show(supportFragmentManager, "EditMotorcycle")
+            }
             return
         }
 
