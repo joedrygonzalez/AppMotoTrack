@@ -87,5 +87,17 @@
     <string name="ErrIncompleteFields">Completa tots els camps.</string>
     <string name="AccountCreate">Compte creat.</string>
     <string name="LoginSuccess">Inici de sessió reeixit.</string>
+    <string name="hello_blank_fragment">Hola, fragment en blanc</string>
+    <string name="userpfp">Imatge de perfil de l\'usuari</string>
+    <string name="EmailSample">correo@exemple.com</string>
+    <string name="UserName">Nom d\'Usuari</string>
+    <string name="personalInfo">Informació personal</string>
+    <string name="Tema">Tema fosc</string>
+    <string name="Idioma">Idioma</string>
+    <string name="subscriptions">Subscripcions</string>
+    <string name="logout_btn">Tancar sessió</string>
+    <string name="English">Anglès</string>
+    <string name="Catalan">Català</string>
+    <string name="Spanish">Castellà</string>
 
 </resources>

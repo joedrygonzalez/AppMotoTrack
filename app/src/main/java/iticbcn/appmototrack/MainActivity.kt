@@ -5,12 +5,12 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import iticbcn.appmototrack.fragments.AccountFragment
 import iticbcn.appmototrack.fragments.EditMotorcycleFragment
 import iticbcn.appmototrack.fragments.MotorcycleFragment
 import iticbcn.appmototrack.fragments.RemindersFragment
 import iticbcn.appmototrack.fragments.StatsFragment
 import iticbcn.appmototrack.fragments.HomeFragment
-import iticbcn.appmototrack.fragments.SettingsFragment
 
 
 class MainActivity : AppCompatActivity() {
@@ -67,7 +67,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         buttons[4].setOnClickListener {
-            selectFragment(SettingsFragment(), 4)
+            selectFragment(AccountFragment(), 4)
         }
 
         // Fragment inicial
@@ -90,6 +90,7 @@ class MainActivity : AppCompatActivity() {
 
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragmentContainer, fragment)
+            .addToBackStack(null)
             .commit()
 
         for (i in buttons.indices) {

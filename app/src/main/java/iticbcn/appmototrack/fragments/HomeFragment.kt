@@ -36,8 +36,8 @@ class HomeFragment : Fragment() {
             mainActivity?.selectFragment(RemindersFragment(), 0)
         }
 
-        view.findViewById<CardView>(R.id.CV_SettingsMainMenu)?.setOnClickListener {
-            mainActivity?.selectFragment(SettingsFragment(), 4)
+        view.findViewById<CardView>(R.id.CV_AccountMainMenu)?.setOnClickListener {
+            mainActivity?.selectFragment(AccountFragment(), 4)
         }
 
         view.findViewById<CardView>(R.id.CV_MotorcycleMainMenu)?.setOnClickListener {

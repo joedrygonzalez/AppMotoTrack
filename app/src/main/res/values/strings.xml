@@ -73,16 +73,9 @@
     <string name="CalendarAddIcon">Calendar add icon</string>
     <string name="arrowBackIcon">Arrow Back Icon</string>
     <string name="version" translatable="false">Version 1.0</string>
-
-
-
+    
     <string name="trip_a_km">Trip A (km)</string>
     <string name="trip_b_km">Trip B (km)</string>
-
-
-
-
-
 
     <string name="logout_msg">Do you want to sign out and return to the home screen?</string>
     <string name="trayectos">Trip</string>
@@ -109,4 +102,17 @@
     <string name="ErrIncompleteFields">Fill in all the fields.</string>
     <string name="AccountCreate">Account created.</string>
     <string name="LoginSuccess">Login successful.</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="userpfp">User profile image</string>
+    <string name="EmailSample">email@example.com</string>
+    <string name="UserName">User Name</string>
+    <string name="personalInfo">Personal information</string>
+    <string name="Tema">Dark theme</string>
+    <string name="Idioma">Language</string>
+    <string name="subscriptions">Subscriptions</string>
+    <string name="logout_btn">Log Out</string>
+    <string name="English">English</string>
+    <string name="Catalan">Catalan</string>
+    <string name="Spanish">Spanish</string>
+
 </resources>

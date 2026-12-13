@@ -87,5 +87,17 @@
     <string name="ErrPassEmailIncorrect">Correo o contraseña incorrectos.</string>
     <string name="AccountCreate">Cuenta creada</string>
     <string name="LoginSuccess">Inicio de sesión exitoso</string>
+    <string name="hello_blank_fragment">Hola, fragmento en blanco</string>
+    <string name="userpfp">Imagen de perfil del usuario</string>
+    <string name="UserName">Nombre de Usuario</string>
+    <string name="EmailSample">correo@ejemplo.com</string>
+    <string name="personalInfo">Información personal</string>
+    <string name="Tema">Tema oscuro</string>
+    <string name="Idioma">Idioma</string>
+    <string name="subscriptions">Suscripciones</string>
+    <string name="logout_btn">Cerrar sesión</string>
+    <string name="English">Inglés</string>
+    <string name="Catalan">Catalán</string>
+    <string name="Spanish">Español</string>
 
 </resources>

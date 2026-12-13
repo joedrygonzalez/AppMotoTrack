@@ -67,7 +67,7 @@
         android:layout_marginEnd="17.5dp"
         app:cardBackgroundColor="?attr/colorSurface"
         app:cardCornerRadius="16dp"
-        app:layout_constraintBottom_toTopOf="@id/CV_SettingsMainMenu"
+        app:layout_constraintBottom_toTopOf="@id/CV_AccountMainMenu"
         app:layout_constraintEnd_toStartOf="@id/CV_RemainderMainMenu"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/MotoSlideImg"
@@ -123,7 +123,7 @@
     </androidx.cardview.widget.CardView>
 
     <androidx.cardview.widget.CardView
-        android:id="@+id/CV_SettingsMainMenu"
+        android:id="@+id/CV_AccountMainMenu"
         android:layout_width="150dp"
         android:layout_height="150dp"
         android:layout_marginStart="35dp"
@@ -164,7 +164,7 @@
         app:cardCornerRadius="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/CV_SettingsMainMenu"
+        app:layout_constraintStart_toEndOf="@id/CV_AccountMainMenu"
         app:layout_constraintTop_toBottomOf="@id/CV_RemainderMainMenu">
 
         <LinearLayout
