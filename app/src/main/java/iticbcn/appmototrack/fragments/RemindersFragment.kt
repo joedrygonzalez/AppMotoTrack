@@ -1,5 +1,6 @@
 package iticbcn.appmototrack.fragments
 
+import android.graphics.Canvas
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -9,15 +10,18 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import androidx.cardview.widget.CardView
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
+import it.xabaras.android.recyclerview.swipedecorator.RecyclerViewSwipeDecorator
 import iticbcn.appmototrack.MainActivity
 import iticbcn.appmototrack.R
 import iticbcn.appmototrack.adapters.RemindersAdapter
 import iticbcn.appmototrack.models.Reminder
 import iticbcn.appmototrack.utils.RemindersStorage
+
 
 class RemindersFragment : Fragment() {
 
@@ -84,6 +88,46 @@ class RemindersFragment : Fragment() {
 
                     Snackbar.make(view, deletedReminder.subject, Snackbar.LENGTH_LONG).show()
                 }
+            }
+
+            override fun onChildDraw(
+                c: Canvas,
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                dX: Float,
+                dY: Float,
+                actionState: Int,
+                isCurrentlyActive: Boolean
+            ) {
+
+                RecyclerViewSwipeDecorator.Builder(
+                    c,
+                    recyclerView,
+                    viewHolder,
+                    dX,
+                    dY,
+                    actionState,
+                    isCurrentlyActive
+                )
+                    .addBackgroundColor(
+                        ContextCompat.getColor(
+                            requireContext(),
+                            R.color.error_red
+                        )
+                    )
+                    .addActionIcon(R.drawable.ic_delete)
+                    .create()
+                    .decorate()
+
+                super.onChildDraw(
+                    c,
+                    recyclerView,
+                    viewHolder,
+                    dX,
+                    dY,
+                    actionState,
+                    isCurrentlyActive
+                )
             }
         }
 
