@@ -10,28 +10,36 @@ El projecte s'organitza en una arquitectura basada en **Activities** per a la fa
 
 ```text
 app/src/main/java/iticbcn/appmototrack/
-├── IniciActivity.kt          # Splash Screen i botons d'entrada (Login / Registre)
-├── LoginActivity.kt          # Formulari d'inici de sessió amb validació visual
-├── SignActivity.kt           # Formulari de registre d'usuari
-├── MainActivity.kt           # Contenidor principal (FragmentContainerView + BottomMenu)
-├── LoginViewModel.kt         # Gestió d'estat i autenticació per a l'inici de sessió
-├── SignViewModel.kt          # Gestió d'estat i validació per al registre d'usuaris
-├── Validaciones.kt           # Regles de validació de credencials i resultats segellats
-├── UsuarioRepository.kt      # Repositori en memòria per a la persistència temporal d'usuaris
+├── IniciActivity.kt              # Splash Screen i botons d'entrada (Login / Registre / Fast Access)
+├── LoginActivity.kt              # Formulari d'inici de sessió amb validació visual
+├── SignActivity.kt               # Formulari de registre d'usuari
+├── MainActivity.kt               # Contenidor principal (FragmentContainerView + BottomMenu)
+├── LoginViewModel.kt             # Gestió d'estat i autenticació per a l'inici de sessió
+├── SignViewModel.kt              # Gestió d'estat i validació per al registre d'usuaris
+├── Validaciones.kt               # Regles de validació de credencials i resultats segellats
+├── UsuarioRepository.kt          # Repositori singleton en memòria per a usuaris i sessió activa
 ├── adapters/
-│   └── RemindersAdapter.kt   # Adaptador de RecyclerView per als recordatoris
+│   ├── RemindersAdapter.kt       # Adaptador + ReminderViewHolder amb filtre i eliminació
+│   └── MotorcycleSlideAdapter.kt # Adaptador de ViewPager2 amb SlideViewHolder i AddViewHolder
 ├── fragments/
-│   ├── HomeFragment.kt       # Panell principal amb accés ràpid per CardViews
-│   ├── MotorcycleFragment.kt # Estat de la motocicleta, KMs totals, Trips A/B i recordatoris
-│   ├── RemindersFragment.kt # Llista interactiva de recordatoris
-│   ├── StatsFragment.kt      # Resum de despeses per categories i períodes
-│   ├── SettingsFragment.kt   # Configuració de l'aplicació i tancament de sessió
-│   └── HelpFragment.kt       # Pantalla d'ajuda i onboarding
+│   ├── HomeFragment.kt           # Panell principal amb accés ràpid per CardViews
+│   ├── MotorcycleFragment.kt     # Slider de motos, KMs totals, Trips A/B i recordatoris
+│   ├── AddMotorcycleFragment.kt  # BottomSheet per afegir una nova motocicleta
+│   ├── EditMotorcycleFragment.kt # Edició de KMs, trips i manteniments de la moto
+│   ├── RemindersFragment.kt      # Llista interactiva amb cerca en temps real i swipe-to-delete
+│   ├── AddReminderFragment.kt    # BottomSheet per crear recordatoris amb Date/TimePicker
+│   ├── StatsFragment.kt          # Resum de despeses per categories i períodes
+│   ├── AccountFragment.kt        # Perfil d'usuari, canvi d'idioma, tema fosc i tancament de sessió
+│   ├── SettingsFragment.kt       # Configuració de l'aplicació
+│   └── HelpFragment.kt           # Pantalla d'ajuda i onboarding
 ├── models/
-│   ├── User.kt               # Data class del model d'usuari
-│   └── Reminder.kt           # Data class del model de dades de recordatoris
+│   ├── User.kt                   # Data class del model d'usuari
+│   ├── Reminder.kt               # Data class del model de recordatoris
+│   └── Motorcycle.kt             # Data class del model de motocicleta
 └── utils/
-    └── DateUtils.kt          # Object singleton i funcions d'extensió per a dates i text
+    ├── DateUtils.kt              # Object singleton i funcions d'extensió per a dates i text
+    ├── RemindersStorage.kt       # Persistència JSON en SharedPreferences per a recordatoris
+    └── MotorcycleStorage.kt      # Persistència JSON en SharedPreferences per a motocicletes
 ```
 
 ---
@@ -39,16 +47,21 @@ app/src/main/java/iticbcn/appmototrack/
 ## Gestió d'Estat i Arquitectura ViewModel i LiveData
 
 ### 1. Capa de ViewModel i LiveData
-L'aplicació implementa el patró MVVM mitjançant **`AndroidViewModel`** per a `SignViewModel` i `LoginViewModel`. Això permet mantenir les dades durant els canvis de configuració i accedir de manera segura al context global (`getApplication<Application>()`) per resoldre recursos de text.
+L'aplicació implementa el patró MVVM a la fase d'autenticació mitjançant **`AndroidViewModel`** per a `LoginViewModel` i `SignViewModel`. Heretar d'`AndroidViewModel` permet conservar l'estat davant canvis de configuració i accedir al context d'aplicació (`getApplication<Application>()`) per obtenir missatges localitzats des de `strings.xml`.
 
-La comunicació entre les activitats i els ViewModels s'efectua mitjançant **`LiveData`** i **`MutableLiveData`**:
-- **`SignViewModel` i `EstadoSign`**: Gestiona el registre d'usuaris. Emet estats a través de la classe segellada `EstadoSign` (`Exitoso` o `Error`), validant les dades mitjançant `validarSign(...)` i comprovant la duplicitat al repositori.
-- **`LoginViewModel` i `EstadoLogin`**: Gestiona l'autenticació. Emet estats a través de la classe segellada `EstadoLogin` (`Exitoso` o `Error`), validant les credencials contra `UsuarioRepository`.
+La comunicació reactiva amb `LoginActivity` i `SignActivity` es fa exposant **`LiveData`** immutable (`estado`) recolzat per un **`MutableLiveData`** privat (`_estado`):
+- **`LoginViewModel` i `EstadoLogin`**:
+  - `iniciarSesion(email, password)`: comprova que cap camp estigui en blanc (`R.string.ErrIncompleteFields`) i delega l'autenticació a `UsuarioRepository.autenticar(email, password)`.
+  - Emet `EstadoLogin.Exitoso(usuario: User)` si les credencials coincideixen o `EstadoLogin.Error(mensaje: String)` si són incorrectes (`R.string.ErrPassEmailIncorrect`).
+- **`SignViewModel` i `EstadoSign`**:
+  - `sign(user, email, password, confirmPassword)`: executa `validarSign(...)` i tracta el resultat segellat `ResultadoValidacion` (`Exitoso` o `Error` amb `@StringRes`).
+  - Comprova la duplicitat amb `UsuarioRepository.exist(email)` (`R.string.ErrEmailExist`); si és vàlid, registra l'usuari amb `UsuarioRepository.sign(User(...))` i emet `EstadoSign.Exitoso(email)`.
 
-### 2. Utilitats de Validació i Repositori
+### 2. Utilitats de Validació, Repositori i Persistència Local
 - **`Validaciones.kt`**: Proporciona la funció pura `validarSign` que retorna `ResultadoValidacion` (amb identificadors de recursos de text `@StringRes`).
-- **`UsuarioRepository.kt`**: Repositori singleton en memòria (`mutableMapOf`) per a l'emmagatzematge i autenticació d'usuaris.
-- **`User.kt`**: Model de dades (`data class`) per a l'usuari.
+- **`UsuarioRepository.kt`**: Repositori singleton en memòria (`mutableMapOf`) per a l'emmagatzematge i autenticació d'usuaris. Manté `currentUserEmail` actualitzat en `sign(...)` i `autenticar(...)`, i exposa `getUser(email)` perquè `AccountFragment` recuperi el nom, correu i inicials de l'usuari actiu.
+- **`RemindersStorage.kt` i `MotorcycleStorage.kt`**: Gestionen la persistència local en format JSON dins `SharedPreferences` (`RemindersData` i `MotorcyclesData`), amb càrrega inicial per defecte (`seedDefaults`) i comunicació de canvis entre `BottomSheetDialogFragment` i fragments pare mitjançant `FragmentResultListener` (`"reminderAdded"`, `"motorcyclesUpdated"`, `"motorcycleUpdated"`).
+- **`User.kt`, `Reminder.kt` i `Motorcycle.kt`**: Models de dades (`data class`) del domini.
 
 ---
 
@@ -79,14 +92,21 @@ La comunicació entre les activitats i els ViewModels s'efectua mitjançant **`L
   - `CV_MotorcycleMainMenu` ➔ Navega a `MotorcycleFragment` (Moto).
 
 #### `MotorcycleFragment`
+* **Slider de Motos (`ViewPager2`)**: Utilitza `MotoSlideImg` amb `MotorcycleSlideAdapter` per mostrar les motocicletes guardades a `MotorcycleStorage` i una targeta final per afegir-ne una de nova mitjançant `AddMotorcycleFragment` (`R.array.type_array` traduït a EN/ES/CA).
 * **Control de KM i Trips**: Targetes `CV_KmMotorcycle` (KM totals) i `CV_TripMotorcycle` (parcials `TripAMotorcycle` i `TripBMotorcycle`).
 * **Informació de Canvis**: Targeta `CV_MotorcycleInfo` amb el control de canvis d'oli (`CV_MotorcycleInfoOil`), líquid de fre darrere (`CV_MotorcycleInfoBrakeFluidRear`) i líquid de fre davant (`CV_MotorcycleInfoBrakeFluidFront`).
-* **Recordatoris integrats**: Utilitza un `RecyclerView` (`@id/rvMotorcycleReminders`) connectat a `RemindersAdapter`.
-* **Accions**: Botons `CV_help` (obrir ajuda), `CV_edit` (editar dades) i `CV_ChangeMotorcycle` (canviar de moto).
+* **Recordatoris integrats**: Utilitza un `RecyclerView` (`@id/rvMotorcycleReminders`) connectat a `RemindersAdapter` amb les dades de `RemindersStorage.getAll(requireContext())`.
+* **Accions**: Botons `CV_help` (obrir ajuda) i `CV_edit` (obrir `EditMotorcycleFragment`).
 
 #### `RemindersFragment`
-* Mostra la llista completa de recordatoris utilitzant un `RecyclerView` (`@id/rvReminders`) configurat amb `LinearLayoutManager`.
-* Utilitza la plantilla visual `item_reminder.xml` que inclou la icona d'afegir al calendari (`ic_calendar_add_on`) i el text formatejat del recordatori.
+* Mostra la llista completa de recordatoris utilitzant un `RecyclerView` (`@id/rvReminders`) configurat amb `LinearLayoutManager` i `RemindersAdapter`.
+* **Cerca en temps real**: `etSearchReminder` utilitza un `TextWatcher` que crida `remindersAdapter.filter(...)` per filtrar per assumpte, motocicleta o descripció.
+* **Afegir i eliminar**: El botó `btnAddReminder` obre `AddReminderFragment` (`BottomSheetDialogFragment`) i escolta el resultat `"reminderAdded"`. A més, integra `ItemTouchHelper` (lliscar a la dreta) per eliminar registres a `RemindersStorage` i `RemindersAdapter`, mostrant un `Snackbar`.
+* Utilitza la plantilla visual `item_reminder.xml` amb `ic_calendar_add_on`, assumpte, motocicleta, descripció opcional i data/hora.
+
+#### `AccountFragment`
+* Mostra nom, correu i inicials de l'usuari recuperats amb `UsuarioRepository.currentUserEmail` i `UsuarioRepository.getUser(...)`.
+* Permet canviar el tema clar/fosc (`switchTheme` amb `AppCompatDelegate.setDefaultNightMode`), l'idioma (`language_spinner` amb `R.array.language_array` i `AppCompatDelegate.setApplicationLocales`), accedir a `SettingsFragment` (`layoutSettings`) i tancar sessió (`btnLogout`).
 
 #### `StatsFragment`
 * Selector de període per mes i any (`CV_Month`, `CV_Year`).
@@ -103,15 +123,35 @@ La comunicació entre les activitats i els ViewModels s'efectua mitjançant **`L
 
 ---
 
-## Model de Dades i Adaptador
+## Models de Dades, Adaptadors i ViewHolders
 
 * **`Reminder` (`data class`)**:
   ```kotlin
   data class Reminder(
-      val id: Int,
-      val title: String,
+      val id: String = System.currentTimeMillis().toString(),
+      val subject: String,
+      val description: String = "",
       val date: String = "",
+      val time: String = "",
+      val motorcycle: String = "",
       val category: String = "General"
+  ) {
+      val title: String get() = subject
+  }
+  ```
+* **`Motorcycle` (`data class`)**:
+  ```kotlin
+  data class Motorcycle(
+      val id: String,
+      val name: String,
+      val type: String,
+      val imageUri: String? = null,
+      val totalKm: String = "",
+      val tripA: String = "",
+      val tripB: String = "",
+      val oilKm: String = "",
+      val rearBrakeKm: String = "",
+      val frontBrakeKm: String = ""
   )
   ```
 * **`User` (`data class`)**:
@@ -122,12 +162,27 @@ La comunicació entre les activitats i els ViewModels s'efectua mitjançant **`L
       val password: String
   )
   ```
-* **`RemindersAdapter` (`RecyclerView.Adapter`)**:
-  - Utilitza la classe interna `ReminderViewHolder` per enllaçar els components visuals de `item_reminder.xml`.
-  - Aplica les funcions d'extensió `String.toCapitalized()` per al títol i `Date.toFormattedString()` / `DateUtils.getCurrentDateFormatted()` per formatejar la data del recordatori.
+
+### `RemindersAdapter` i `ReminderViewHolder` (`RecyclerView.Adapter`)
+* **Gestió de llistes i filtre**: Manté internament `allItems: MutableList<Reminder>` (llista completa) i `displayedItems: MutableList<Reminder>` (elements visibles), juntament amb `currentQuery: String` per conservar el filtre actiu en recarregar dades.
+* **`ReminderViewHolder` (`RecyclerView.ViewHolder`)**: Enllaça els components de `item_reminder.xml`: `tvSubject` (`tvReminderSubject`), `tvMotorcycle` (`tvReminderMotorcycle`), `tvDescription` (`tvReminderDescription`), `tvDateTime` (`tvReminderDateTime`) i `tvReminderText` (camp de compatibilitat).
+* **`onBindViewHolder`**:
+  - Aplica `toCapitalized()` sobre `subject` (amb fallback a `title`).
+  - Mostra o amaga (`View.VISIBLE` / `View.GONE`) `tvMotorcycle` i `tvDescription` segons si tenen contingut.
+  - Construeix `dateTimeText` combinant `date` i `time` (`"dd/MM/yyyy - HH:mm"` si tots dos hi són).
+* **Mètodes públics rellevants**:
+  - `getItem(position: Int)`: retorna el `Reminder` a la posició visible (usat per `ItemTouchHelper`).
+  - `removeItem(position: Int)`: elimina l'element de `displayedItems` i `allItems` i notifica amb `notifyItemRemoved(position)`.
+  - `updateData(newItems: List<Reminder>)`: substitueix `allItems` i reaplica `filter(currentQuery)`.
+  - `filter(query: String)`: filtra insensiblement a majúscules/minúscules per `subject`, `motorcycle` o `description` i refresca amb `notifyDataSetChanged()`.
+
+### `MotorcycleSlideAdapter`, `SlideViewHolder` i `AddViewHolder` (`RecyclerView.Adapter`)
+* **Múltiples tipus de vista (`ViewPager2`)**: Implementa `getItemViewType(position)` diferenciant entre `TYPE_MOTORCYCLE (0)` i `TYPE_ADD (1)`, amb `getItemCount() = motorcycles.size + 1` per incloure sempre una darrera diapositiva d'addició.
+* **`SlideViewHolder` (`RecyclerView.ViewHolder`)**: Enllaça `image` (`imgMotorcycleSlide`) i `name` (`tvMotorcycleName`) de `item_motorcycle_slide.xml`. En `onBindViewHolder`, carrega `motorcycle.imageUri` si existeix o fa servir `R.drawable.r1_sample_img` per defecte.
+* **`AddViewHolder` (`RecyclerView.ViewHolder`)**: Enllaça `btnAdd: ImageButton` (`R.id.btnAddMotorcycle` de `item_motorcycle_add.xml`) i connecta el seu `setOnClickListener` al callback `onAddClick: () -> Unit` per obrir `AddMotorcycleFragment`.
 
 * **`DateUtils` (`object`)**:
-  - Singleton amb la constant `DEFAULT_DATE_FORMAT = "dd/MM/yyyy"` i mètodes utilitaris de dates.
+  - Singleton amb la constant `DEFAULT_DATE_FORMAT = "dd/MM/yyyy"` i funcions d'extensió (`String.toCapitalized()`, `Date.toFormattedString()`).
 
 ---
 
