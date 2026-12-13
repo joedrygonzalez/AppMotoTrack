@@ -115,4 +115,19 @@
     <string name="Catalan">Catalan</string>
     <string name="Spanish">Spanish</string>
 
+    <string name="add_reminder">Add Reminder</string>
+    <string name="subject">Subject</string>
+    <string name="subject_hint">e.g. Engine Oil Change</string>
+    <string name="description_optional">Description (optional)</string>
+    <string name="description_hint">Additional details...</string>
+    <string name="date">Date</string>
+    <string name="time_optional">Time (optional)</string>
+    <string name="select_date">Select Date</string>
+    <string name="select_time">Select Time</string>
+    <string name="moto">Motorcycle</string>
+    <string name="moto_hint">e.g. Yamaha R1</string>
+    <string name="field_required">This field is required</string>
+    <string name="search_hint">Search by subject, motorcycle or description...</string>
+    <string name="no_reminders_found">No reminders found</string>
+
 </resources>

@@ -1,38 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/CV_RemainderItem"
     android:layout_width="match_parent"
-    android:layout_height="80dp"
+    android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
-    app:cardCornerRadius="12dp"
-    android:backgroundTint="?attr/colorOnSecondary">
+    android:backgroundTint="?attr/colorOnSecondary"
+    app:cardCornerRadius="12dp">
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:id="@+id/IconRemindersItem"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="15dp"
-        android:paddingEnd="15dp">
+        android:padding="12dp">
 
         <ImageView
             android:id="@+id/imgReminderIcon"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center_vertical"
             android:contentDescription="@string/CalendarAddIcon"
             android:src="@drawable/ic_calendar_add_on"
             app:tint="?attr/colorOnSurfaceVariant" />
 
-        <TextView
-            android:id="@+id/tvReminderText"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
-            android:gravity="center"
-            android:text="@string/loremipsum"
-            android:textSize="15sp" />
+            android:orientation="vertical">
+
+            <!-- Asunto y Moto -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvReminderSubject"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="?attr/colorOnPrimary"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    tools:text="Cambio de aceite" />
+
+                <TextView
+                    android:id="@+id/tvReminderMotorcycle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="Yamaha YZF-R1" />
+
+            </LinearLayout>
+
+            <!-- Descripción (opcional) -->
+            <TextView
+                android:id="@+id/tvReminderDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="13sp"
+                android:visibility="gone"
+                tools:text="Revisar nivel de aceite y cambiar filtro"
+                tools:visibility="visible" />
+
+            <!-- Fecha y Hora -->
+            <TextView
+                android:id="@+id/tvReminderDateTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp"
+                tools:text="29/11/2026 - 10:30" />
+
+            <!-- Legacy fallback view -->
+            <TextView
+                android:id="@+id/tvReminderText"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+        </LinearLayout>
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 

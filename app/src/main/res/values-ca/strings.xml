@@ -100,4 +100,19 @@
     <string name="Catalan">Català</string>
     <string name="Spanish">Castellà</string>
 
+    <string name="add_reminder">Afegir Recordatori</string>
+    <string name="subject">Assumpte</string>
+    <string name="subject_hint">ex: Canvi d\'oli</string>
+    <string name="description_optional">Descripció (opcional)</string>
+    <string name="description_hint">Detalls addicionals...</string>
+    <string name="date">Data</string>
+    <string name="time_optional">Hora (opcional)</string>
+    <string name="select_date">Seleccionar Data</string>
+    <string name="select_time">Seleccionar Hora</string>
+    <string name="moto">Moto</string>
+    <string name="moto_hint">ex: Yamaha R1</string>
+    <string name="field_required">Aquest camp és obligatori</string>
+    <string name="search_hint">Cercar per assumpte, moto o descripció...</string>
+    <string name="no_reminders_found">No s\'han trobat recordatoris</string>
+
 </resources>

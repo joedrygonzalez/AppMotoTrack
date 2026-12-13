@@ -14,9 +14,9 @@ import iticbcn.appmototrack.utils.MotorcycleStorage
 import iticbcn.appmototrack.MainActivity
 import iticbcn.appmototrack.R
 import iticbcn.appmototrack.adapters.RemindersAdapter
-import iticbcn.appmototrack.models.Reminder
 import android.widget.TextView
 import iticbcn.appmototrack.utils.DateUtils
+import iticbcn.appmototrack.utils.RemindersStorage
 
 class MotorcycleFragment : Fragment() {
 
@@ -64,20 +64,9 @@ class MotorcycleFragment : Fragment() {
         }
 
         // Recordatorios
-        val today = DateUtils.getCurrentDateFormatted()
-
-        val sampleReminders = listOf(
-            Reminder(1, "aceite motor", today),
-            Reminder(2, "freno delantero", today),
-            Reminder(3, "freno trasero", today),
-            Reminder(4, "neumáticos", today),
-            Reminder(5, "cadena", today)
-        )
-
-        val rvReminders =
-            view.findViewById<RecyclerView>(R.id.rvMotorcycleReminders)
-
-        rvReminders?.adapter = RemindersAdapter(sampleReminders)
+        val remindersList = RemindersStorage.getAll(requireContext())
+        val rvReminders = view.findViewById<RecyclerView>(R.id.rvMotorcycleReminders)
+        rvReminders?.adapter = RemindersAdapter(remindersList)
 
         parentFragmentManager.setFragmentResultListener(
             "motorcycleUpdated",

@@ -7,56 +7,33 @@
     android:layout_height="match_parent"
     android:background="@color/background_light">
 
-    <!-- CardView principal -->
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/CV_RemainderRemainderMenu"
-        android:layout_width="350dp"
-        android:layout_height="600dp"
-        android:layout_marginTop="30dp"
-        app:cardBackgroundColor="?attr/colorSurface"
-        app:cardCornerRadius="16dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/TV_Reminders">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvReminders"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:padding="10dp"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/item_reminder" />
-
-    </androidx.cardview.widget.CardView>
-
     <!-- Título Reminders -->
-
     <TextView
         android:id="@+id/TV_Reminders"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="50dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="40dp"
         android:gravity="center_vertical"
         android:text="@string/reminders"
         android:textColor="?attr/colorOnPrimary"
-        android:textSize="40sp"
-        app:layout_constraintStart_toStartOf="@id/CV_RemainderRemainderMenu"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Help -->
-
     <androidx.cardview.widget.CardView
         android:id="@+id/CV_help"
-        android:layout_width="100dp"
+        android:layout_width="85dp"
         android:layout_height="35dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="8dp"
+        android:layout_marginEnd="30dp"
+        android:clickable="true"
+        android:focusable="true"
         app:cardCornerRadius="16dp"
         app:layout_constraintBottom_toBottomOf="@id/TV_Reminders"
-        app:layout_constraintEnd_toEndOf="@id/CV_RemainderRemainderMenu">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/TV_Reminders">
 
         <LinearLayout
             android:id="@+id/IconMenuHelp"
@@ -77,6 +54,105 @@
                 app:drawableTint="?attr/colorOnSurfaceVariant" />
 
         </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Campo de Búsqueda / Filtro -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/CV_searchReminder"
+        android:layout_width="0dp"
+        android:layout_height="46dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="30dp"
+        app:cardBackgroundColor="?attr/colorSurface"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="2dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/TV_Reminders">
+
+        <EditText
+            android:id="@+id/etSearchReminder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:drawablePadding="10dp"
+            android:hint="@string/search_hint"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:textSize="14sp" />
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Botón Añadir Recordatorio -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/CV_addReminder"
+        android:layout_width="0dp"
+        android:layout_height="42dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="30dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="?attr/colorPrimary"
+        app:cardCornerRadius="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/CV_searchReminder">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+ "
+                android:textColor="?attr/colorOnPrimary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/add_reminder"
+                android:textColor="?attr/colorOnPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- CardView principal -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/CV_RemainderRemainderMenu"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginBottom="30dp"
+        app:cardBackgroundColor="?attr/colorSurface"
+        app:cardCornerRadius="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/CV_addReminder">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvReminders"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="10dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_reminder" />
 
     </androidx.cardview.widget.CardView>
 
