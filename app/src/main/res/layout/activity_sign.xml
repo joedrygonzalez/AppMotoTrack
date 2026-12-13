@@ -5,6 +5,7 @@
     android:id="@+id/sign"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/backgroundColor"
     android:padding="32dp"
     tools:context=".SignActivity">
 
@@ -21,6 +22,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/sign_text"
+            android:textColor="?attr/android:textColorPrimary"
             android:textSize="55sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -55,6 +57,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/user"
+                    android:textColor="?attr/android:textColorPrimary"
                     android:textSize="25sp" />
 
                 <EditText
@@ -81,6 +84,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/email"
+                    android:textColor="?attr/android:textColorPrimary"
                     android:textSize="25sp" />
 
                 <EditText
@@ -107,6 +111,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/password"
+                    android:textColor="?attr/android:textColorPrimary"
                     android:textSize="25sp" />
 
                 <FrameLayout
@@ -149,6 +154,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/confirmpassword"
+                    android:textColor="?attr/android:textColorPrimary"
                     android:textSize="25sp" />
 
                 <FrameLayout
@@ -202,6 +208,7 @@
             android:id="@+id/btn_sign"
             android:layout_width="match_parent"
             android:layout_height="65dp"
+            android:backgroundTint="?attr/colorPrimary"
             android:text="@string/sign"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -215,6 +222,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="5dp"
                 android:text="@string/ihaveaccount"
+                android:textColor="?attr/android:textColorPrimary"
                 android:textSize="16sp" />
 
             <TextView
@@ -225,7 +233,7 @@
                 android:focusable="true"
                 android:gravity="center_vertical"
                 android:text="@string/login"
-                android:textColor="@color/blue_primary"
+                android:textColor="?attr/colorPrimary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
         </LinearLayout>

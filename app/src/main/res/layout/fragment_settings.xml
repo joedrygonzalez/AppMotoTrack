@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/settings"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_light">
+    android:background="?attr/backgroundColor">
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:id="@+id/headerSettings"
@@ -23,14 +22,14 @@
             android:layout_height="match_parent"
             android:contentDescription="@string/arrowBackIcon"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/blue_primary"/>
+            app:tint="?attr/colorPrimary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:text="@string/settings"
-            android:textColor="@color/blue_primary"
+            android:textColor="?attr/colorPrimary"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -41,8 +40,8 @@
         android:layout_height="0dp"
         android:fillViewport="true"
         android:padding="20dp"
-        app:layout_constraintTop_toBottomOf="@id/headerSettings"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerSettings">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -54,17 +53,17 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
                 android:text="@string/general"
                 android:textAllCaps="true"
-                android:textColor="@color/blue_primary"
+                android:textColor="?attr/colorPrimary"
                 android:textSize="13sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="10dp" />
+                android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/surface_white"
+                android:background="?attr/colorSurface"
                 android:orientation="vertical"
                 android:padding="16dp">
 
@@ -84,7 +83,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/notification"
-                            android:textColor="@color/blue_primary"
+                            android:textColor="?attr/colorPrimary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
@@ -92,7 +91,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/notificationDescription"
-                            android:textColor="#5F5F5F"
+                            android:textColor="?attr/android:textColorSecondary"
                             android:textSize="12sp" />
 
                     </LinearLayout>
@@ -101,7 +100,7 @@
                         android:id="@+id/switchNotifications"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        app:thumbTint="@color/yellow_primary" />
+                        app:thumbTint="?attr/colorPrimary" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -116,14 +115,14 @@
                 android:layout_marginBottom="10dp"
                 android:text="@string/motorcycle"
                 android:textAllCaps="true"
-                android:textColor="@color/blue_primary"
+                android:textColor="?attr/colorPrimary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/surface_white"
+                android:background="?attr/colorSurface"
                 android:orientation="vertical"
                 android:padding="16dp">
 
@@ -143,7 +142,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/maintenanceText"
-                            android:textColor="@color/blue_primary"
+                            android:textColor="?attr/colorPrimary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
@@ -151,7 +150,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/maintenanceDescription"
-                            android:textColor="#5F5F5F"
+                            android:textColor="?attr/android:textColorSecondary"
                             android:textSize="12sp" />
 
                     </LinearLayout>
@@ -160,14 +159,14 @@
                         android:id="@+id/switchMaintenance"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        app:thumbTint="@color/yellow_primary" />
+                        app:thumbTint="?attr/colorPrimary" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#EEEEEE" />
+                    android:background="?attr/borderWidth" />
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="match_parent"
@@ -185,7 +184,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/reviewReminders"
-                            android:textColor="@color/blue_primary"
+                            android:textColor="?attr/colorPrimary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
@@ -193,7 +192,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/reviewDescription"
-                            android:textColor="#5F5F5F"
+                            android:textColor="?attr/android:textColorSecondary"
                             android:textSize="12sp" />
 
                     </LinearLayout>
@@ -202,7 +201,7 @@
                         android:id="@+id/switchReviews"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        app:thumbTint="@color/yellow_primary" />
+                        app:thumbTint="?attr/colorPrimary" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -217,14 +216,14 @@
                 android:layout_marginBottom="10dp"
                 android:text="@string/about"
                 android:textAllCaps="true"
-                android:textColor="@color/blue_primary"
+                android:textColor="?attr/colorPrimary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/surface_white"
+                android:background="?attr/colorSurface"
                 android:orientation="vertical"
                 android:padding="16dp">
 
@@ -232,7 +231,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/app_name"
-                    android:textColor="@color/blue_primary"
+                    android:textColor="?attr/colorPrimary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -241,7 +240,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
                     android:text="@string/version"
-                    android:textColor="#5F5F5F"
+                    android:textColor="?attr/android:textColorSecondary"
                     android:textSize="12sp" />
 
             </LinearLayout>

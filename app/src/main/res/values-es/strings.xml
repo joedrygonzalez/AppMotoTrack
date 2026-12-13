@@ -99,6 +99,15 @@
     <string name="English">Inglés</string>
     <string name="Catalan">Catalán</string>
     <string name="Spanish">Español</string>
+    <string name="Add_motorcycle">Añadir motocicleta</string>
+    <string name="TextMotoName">Nombre de la moto</string>
+    <string name="HintMotoName">Ej. Mi Ninja</string>
+    <string name="MotorcyleType">Tipo de motocicleta</string>
+    <string name="ImageOptionalText">Imagen (opcional)</string>
+    <string name="MotoImageDescription">Imagen de la motocicleta</string>
+    <string name="SelectImage">Seleccionar imagen</string>
+    <string name="SaveMoto">Guardar moto</string>
+    <string name="Cancel">Cancelar</string>
 
     <string name="add_reminder">Añadir Recordatorio</string>
     <string name="subject">Asunto</string>
@@ -114,5 +123,13 @@
     <string name="field_required">Este campo es obligatorio</string>
     <string name="search_hint">Buscar por asunto, moto o descripción...</string>
     <string name="no_reminders_found">No se encontraron recordatorios</string>
+
+    <string name="type_sport">Deportiva</string>
+    <string name="type_naked">Naked</string>
+    <string name="type_touring">Touring</string>
+    <string name="type_scooter">Scooter</string>
+    <string name="type_trail">Trail</string>
+    <string name="type_custom">Custom</string>
+    <string name="type_other">Otra</string>
 
 </resources>

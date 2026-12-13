@@ -80,25 +80,14 @@ class AddMotorcycleFragment : BottomSheetDialogFragment() {
         val type = view.findViewById<Spinner>(R.id.spMotorcycleType)
         val image = view.findViewById<ImageView>(R.id.imgNewMotorcycle)
 
-        val types = listOf(
-            "Deportiva",
-            "Naked",
-            "Touring",
-            "Scooter",
-            "Trail",
-            "Custom",
-            "Otra"
-        )
-
-        val adapter = ArrayAdapter(
+        ArrayAdapter.createFromResource(
             requireContext(),
-            android.R.layout.simple_spinner_item,
-            types
-        )
-        adapter.setDropDownViewResource(
-            android.R.layout.simple_spinner_dropdown_item
-        )
-        type.adapter = adapter
+            R.array.type_array,
+            android.R.layout.simple_spinner_item
+        ).also { adapter ->
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            type.adapter = adapter
+        }
 
         view.findViewById<Button>(R.id.btnSelectMotorcycleImage)
             .setOnClickListener {

@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_light"
+    android:background="?attr/backgroundColor"
     tools:context=".MainActivity">
 
     <!-- IMG CARD -->
@@ -16,11 +16,11 @@
         android:layout_height="230dp"
         android:scaleType="centerCrop"
         android:src="@drawable/r1_sample_img"
-        app:srcCompat="@drawable/r1_sample_img"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:shapeAppearanceOverlay="@style/FondoRedondeado" />
+        app:shapeAppearanceOverlay="@style/FondoRedondeado"
+        app:srcCompat="@drawable/r1_sample_img" />
 
     <!-- HELP -->
 
@@ -29,10 +29,10 @@
         android:layout_width="100dp"
         android:layout_height="35dp"
         android:layout_marginTop="10dp"
+        android:layout_marginEnd="35dp"
         app:cardCornerRadius="16dp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/MotoSlideImg"
-        android:layout_marginEnd="35dp">
+        app:layout_constraintTop_toBottomOf="@+id/MotoSlideImg">
 
         <LinearLayout
             android:id="@+id/IconMenuHelp"
@@ -50,7 +50,7 @@
                 android:gravity="center"
                 android:text="@string/help"
                 app:drawableStartCompat="@drawable/ic_help"
-                app:drawableTint="?attr/colorOnSurfaceVariant">
+                app:drawableTint="@color/icon_color">
 
             </TextView>
         </LinearLayout>
@@ -84,7 +84,7 @@
                 android:layout_height="90dp"
                 android:contentDescription="@string/statsIcon"
                 android:src="@drawable/ic_stats"
-                app:tint="?attr/colorOnSurfaceVariant" />
+                app:tint="@color/icon_color" />
 
         </LinearLayout>
 
@@ -116,7 +116,7 @@
                 android:layout_height="90dp"
                 android:contentDescription="@string/remindersIcon"
                 android:src="@drawable/ic_remainder"
-                app:tint="?attr/colorOnSurfaceVariant" />
+                app:tint="@color/icon_color" />
 
         </LinearLayout>
 
@@ -146,7 +146,7 @@
                 android:layout_height="90dp"
                 android:contentDescription="@string/accountIcon"
                 android:src="@drawable/ic_account_box"
-                app:tint="?attr/colorOnSurfaceVariant" />
+                app:tint="@color/icon_color" />
 
         </LinearLayout>
 
@@ -178,7 +178,7 @@
                 android:layout_height="90dp"
                 android:contentDescription="@string/motorcycleIcon"
                 android:src="@drawable/ic_motorcycle"
-                app:tint="?attr/colorOnSurfaceVariant" />
+                app:tint="@color/icon_color" />
 
         </LinearLayout>
 

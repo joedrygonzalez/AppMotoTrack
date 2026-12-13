@@ -5,7 +5,7 @@
     android:id="@+id/account"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_light">
+    android:background="?attr/backgroundColor">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/headerAccount"
@@ -21,7 +21,7 @@
             android:layout_height="40dp"
             android:contentDescription="@string/arrowBackIcon"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/blue_primary"
+            app:tint="?attr/colorPrimary"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -30,7 +30,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/account"
-            android:textColor="@color/blue_primary"
+            android:textColor="?attr/colorPrimary"
             android:textSize="24sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -47,7 +47,7 @@
         android:layout_marginBottom="20dp"
         android:gravity="center"
         android:orientation="vertical"
-        app:layout_constraintTop_toBottomOf="@id/headerAccount" >
+        app:layout_constraintTop_toBottomOf="@id/headerAccount">
 
         <FrameLayout
             android:layout_width="100dp"
@@ -61,8 +61,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/bg_circulo"
+                android:textColor="?attr/colorSurface"
                 android:gravity="center"
-                android:textColor="#FFFFFF"
                 android:textSize="35sp"
                 android:textStyle="bold" />
 
@@ -83,7 +83,7 @@
             android:layout_height="wrap_content"
             android:textStyle="bold"
             android:textSize="18sp"
-            android:textColor="@color/blue_primary"
+            android:textColor="?attr/colorPrimary"
             android:layout_marginBottom="4dp"
             tools:text="@string/UserName" />
 
@@ -92,7 +92,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="14sp"
-            android:textColor="#5F5F5F"
+            android:textColor="?attr/android:textColorSecondary"
             tools:text="@string/EmailSample" />
 
     </LinearLayout>
@@ -108,7 +108,7 @@
         <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" >
+            android:orientation="vertical">
 
             <LinearLayout
                 android:id="@+id/AccountConfig"
@@ -143,7 +143,7 @@
                                 android:layout_width="32dp"
                                 android:layout_height="32dp"
                                 android:src="@drawable/ic_account_box"
-                                app:tint="@color/blue_primary"
+                                app:tint="?attr/colorPrimary"
                                 android:contentDescription="@null" />
 
                             <TextView
@@ -153,14 +153,14 @@
                                 android:layout_marginStart="16dp"
                                 android:text="@string/personalInfo"
                                 android:textSize="16sp"
-                                android:textColor="@color/blue_primary" />
+                                android:textColor="?attr/colorPrimary" />
 
                             <ImageView
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
                                 android:src="@drawable/ic_arrow_back"
                                 android:rotation="180"
-                                app:tint="@color/blue_primary"
+                                app:tint="?attr/colorPrimary"
                                 android:contentDescription="@null" />
                         </LinearLayout>
 
@@ -168,7 +168,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_marginStart="64dp"
-                            android:background="#EEEEEE" />
+                            android:background="?attr/borderWidth" />
 
                         <!-- Item 2: Inicio de sesión y seguridad -->
                         <LinearLayout
@@ -185,7 +185,7 @@
                                 android:layout_width="32dp"
                                 android:layout_height="32dp"
                                 android:src="@drawable/ic_language"
-                                app:tint="@color/blue_primary"
+                                app:tint="?attr/colorPrimary"
                                 android:contentDescription="@string/Idioma" />
 
                             <TextView
@@ -195,14 +195,13 @@
                                 android:layout_marginStart="16dp"
                                 android:text="@string/Idioma"
                                 android:textSize="16sp"
-                                android:textColor="@color/blue_primary" />
+                                android:textColor="?attr/colorPrimary" />
 
                             <Spinner
                                 android:id="@+id/language_spinner"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:backgroundTint="@color/blue_primary"
-                                app:backgroundTint="@color/blue_primary" />
+                                android:backgroundTint="?attr/colorPrimary" />
 
                         </LinearLayout>
 
@@ -210,7 +209,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_marginStart="64dp"
-                            android:background="#EEEEEE" />
+                            android:background="?attr/borderWidth" />
 
                         <!-- Item 3: Pago y envío -->
                         <LinearLayout
@@ -227,7 +226,7 @@
                                 android:layout_width="32dp"
                                 android:layout_height="32dp"
                                 android:src="@drawable/ic_stats"
-                                app:tint="@color/blue_primary"
+                                app:tint="?attr/colorPrimary"
                                 android:contentDescription="@null" />
 
                             <TextView
@@ -237,14 +236,20 @@
                                 android:layout_marginStart="16dp"
                                 android:text="@string/Tema"
                                 android:textSize="16sp"
-                                android:textColor="@color/blue_primary" />
+                                android:textColor="?attr/colorPrimary" />
 
                             <androidx.appcompat.widget.SwitchCompat
                                 android:id="@+id/switchTheme"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                app:thumbTint="@color/blue_primary" />
+                                app:thumbTint="?attr/colorPrimary" />
                         </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="64dp"
+                            android:background="?attr/borderWidth" />
 
                         <!-- Item 4: Suscripciones -->
                         <LinearLayout
@@ -262,7 +267,7 @@
                                 android:layout_width="32dp"
                                 android:layout_height="32dp"
                                 android:src="@drawable/ic_settings"
-                                app:tint="@color/blue_primary"
+                                app:tint="?attr/colorPrimary"
                                 android:contentDescription="@null" />
 
                             <TextView
@@ -272,14 +277,14 @@
                                 android:layout_marginStart="16dp"
                                 android:text="@string/settings"
                                 android:textSize="16sp"
-                                android:textColor="@color/blue_primary" />
+                                android:textColor="?attr/colorPrimary" />
 
                             <ImageView
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
                                 android:src="@drawable/ic_arrow_back"
                                 android:rotation="180"
-                                app:tint="@color/blue_primary"
+                                app:tint="?attr/colorPrimary"
                                 android:contentDescription="@string/settings" />
                         </LinearLayout>
 
@@ -305,6 +310,7 @@
             android:id="@+id/btnLogout"
             android:layout_width="match_parent"
             android:layout_height="65dp"
+            android:backgroundTint="?attr/colorPrimary"
             android:text="@string/logout_btn"
             android:textSize="16sp"
             android:textStyle="bold" />

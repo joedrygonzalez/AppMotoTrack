@@ -114,6 +114,15 @@
     <string name="English">English</string>
     <string name="Catalan">Catalan</string>
     <string name="Spanish">Spanish</string>
+    <string name="Add_motorcycle">Add motorcycle</string>
+    <string name="TextMotoName">Motorcycle name</string>
+    <string name="HintMotoName">E.g., My Ninja</string>
+    <string name="MotorcyleType">Motorcycle type</string>
+    <string name="ImageOptionalText">Image (optional)</string>
+    <string name="MotoImageDescription">Image of the motorcycle</string>
+    <string name="SelectImage">Select image</string>
+    <string name="SaveMoto">Save motorcycle</string>
+    <string name="Cancel">Cancel</string>
 
     <string name="add_reminder">Add Reminder</string>
     <string name="subject">Subject</string>
@@ -129,5 +138,13 @@
     <string name="field_required">This field is required</string>
     <string name="search_hint">Search by subject, motorcycle or description...</string>
     <string name="no_reminders_found">No reminders found</string>
+
+    <string name="type_sport">Sport</string>
+    <string name="type_naked">Naked</string>
+    <string name="type_touring">Touring</string>
+    <string name="type_scooter">Scooter</string>
+    <string name="type_trail">Trail</string>
+    <string name="type_custom">Custom</string>
+    <string name="type_other">Other</string>
 
 </resources>

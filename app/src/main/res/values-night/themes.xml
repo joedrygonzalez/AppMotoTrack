@@ -3,20 +3,24 @@
     <style name="Theme.AppMotoTrack" parent="Theme.Material3.DayNight.NoActionBar">
 
         <item name="colorPrimary">@color/yellow_primary</item>
-        <item name="colorOnPrimary">@color/text_primary</item>
-        <item name="colorSecondary">@color/blue_primary</item>
-        <item name="android:colorAccent">@color/yellow_primary</item>
+        <item name="colorSecondary">@color/yellow_light</item>
+        <item name="android:textColorPrimary">@color/text_primary_dark</item>
+        <item name="android:textColorSecondary">@color/text_secondary_dark</item>
+        <item name="colorOnPrimarySurface">@color/circle_dark</item>
         <item name="colorOnSecondary">@color/navigationBar_dark</item>
-        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="backgroundColor">@color/background_dark</item>
         <item name="android:statusBarColor">@color/background_dark</item>
         <item name="android:navigationBarColor">@color/background_dark</item>
+        <item name="borderWidth">@color/border_dark</item>
 
         <item name="colorSurface">@color/surface_dark</item>
+        <item name="colorOnSurfaceVariant">@color/surfaceVariant_dark</item>
 
         <item name="android:windowLightStatusBar">false</item>
 
     </style>
     <style name="Theme.App.SplashScreen" parent="Theme.SplashScreen">
+        <item name="colorPrimary">@color/yellow_primary</item>
         <item name="windowSplashScreenBackground">@color/background_dark</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/logo_animat</item>
         <item name="postSplashScreenTheme">@style/Theme.AppMotoTrack</item>

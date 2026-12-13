@@ -4,20 +4,24 @@
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
     <color name="darker_gray">#8A8A8A</color>
+    <color name="logo_color">#2563EB</color>
+    <color name="icon_color">#000000</color>
 
-    <!-- Amarillos -->
+    <!-- Amarillos // Black Theme-->
     <color name="yellow_primary">#FACC15</color>
-    <color name="yellow_light">#FEF3C7</color>
+    <color name="yellow_light">#FDF0BD</color>
 
-    <!-- Azules -->
+    <!-- Azules // White Theme -->
     <color name="blue_primary">#2563EB</color>
-    <color name="blue_light">#DBEAFE</color>
+    <color name="blue_light">#BED9FD</color>
 
     <!-- Fondos -->
     <color name="background_light">#F3F4F6</color>
-    <color name="surface_white">#FFFFFF</color>
     <color name="background_dark">#111827</color>
+    <color name="surface_white">#FFFFFF</color>
     <color name="surface_dark">#1F2937</color>
+    <color name="surfaceVariant_light">#49454F</color>
+    <color name="surfaceVariant_dark">#374561</color>
     <color name="navigationBar_light">#E9E9E9</color>
     <color name="navigationBar_dark">#373737</color>
 
@@ -38,4 +42,8 @@
     <color name="error_red_dark">#F87171</color>
     <color name="warning_text">#78350F</color>
     <color name="warning_text_dark">#FDE68A</color>
+
+    <!-- Circulo Account -->
+    <color name="circle_ligth">#9958EF</color>
+    <color name="circle_dark">#FFFFFF</color>
 </resources>

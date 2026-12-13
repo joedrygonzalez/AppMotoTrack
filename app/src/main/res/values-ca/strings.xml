@@ -99,6 +99,15 @@
     <string name="English">Anglès</string>
     <string name="Catalan">Català</string>
     <string name="Spanish">Castellà</string>
+    <string name="Add_motorcycle">Afegir motocicleta</string>
+    <string name="TextMotoName">Número de la moto</string>
+    <string name="HintMotoName">Ex. El meu Ninja</string>
+    <string name="MotorcyleType">Tipus de motocicleta</string>
+    <string name="ImageOptionalText">Imatge (opcional)</string>
+    <string name="MotoImageDescription">Imatge de la motocicleta</string>
+    <string name="SelectImage">Seleccionar imatge</string>
+    <string name="SaveMoto">Guardar moto</string>
+    <string name="Cancel">Cancel·lar</string>
 
     <string name="add_reminder">Afegir Recordatori</string>
     <string name="subject">Assumpte</string>
@@ -114,5 +123,13 @@
     <string name="field_required">Aquest camp és obligatori</string>
     <string name="search_hint">Cercar per assumpte, moto o descripció...</string>
     <string name="no_reminders_found">No s\'han trobat recordatoris</string>
+
+    <string name="type_sport">Esportiva</string>
+    <string name="type_naked">Naked</string>
+    <string name="type_touring">Touring</string>
+    <string name="type_scooter">Scooter</string>
+    <string name="type_trail">Trail</string>
+    <string name="type_custom">Custom</string>
+    <string name="type_other">Altra</string>
 
 </resources>

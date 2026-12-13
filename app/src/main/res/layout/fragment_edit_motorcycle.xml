@@ -16,14 +16,14 @@
             android:layout_height="4dp"
             android:layout_gravity="center"
             android:layout_marginBottom="16dp"
-            android:background="@color/darker_gray" />
+            android:background="?attr/colorPrimary" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp"
             android:text="@string/edit_motorcycle"
-            android:textColor="@color/black"
+            android:textColor="?attr/android:textColorPrimary"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -32,6 +32,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="?attr/android:textColorPrimary"
             android:text="@string/km_totales"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -40,6 +41,7 @@
             android:id="@+id/etTotalKm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorPrimary"
             android:hint="@string/km_totales"
             android:importantForAutofill="no"
             android:inputType="number" />
@@ -50,6 +52,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:textColor="?attr/android:textColorPrimary"
             android:text="@string/trayectos"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -58,6 +61,7 @@
             android:id="@+id/etTripA"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorPrimary"
             android:hint="@string/trip_a_km"
             android:importantForAutofill="no"
             android:inputType="numberDecimal" />
@@ -66,6 +70,7 @@
             android:id="@+id/etTripB"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorPrimary"
             android:hint="@string/trip_b_km"
             android:importantForAutofill="no"
             android:inputType="numberDecimal" />
@@ -76,6 +81,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:textColor="?attr/android:textColorPrimary"
             android:text="@string/ltimo_mantenimiento"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -84,6 +90,7 @@
             android:id="@+id/etOilKm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorPrimary"
             android:hint="@string/ltimo_cambio_de_aceite_km"
             android:importantForAutofill="no"
             android:inputType="number" />
@@ -92,6 +99,7 @@
             android:id="@+id/etRearBrakeKm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorPrimary"
             android:hint="@string/l_quido_freno_trasero_km"
             android:importantForAutofill="no"
             android:inputType="number" />
@@ -100,6 +108,7 @@
             android:id="@+id/etFrontBrakeKm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorPrimary"
             android:hint="@string/l_quido_freno_delantero_km"
             android:importantForAutofill="no"
             android:inputType="number" />
@@ -111,17 +120,17 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:backgroundTint="@color/darker_gray"
+            android:backgroundTint="?attr/colorPrimary"
             android:text="@string/save"
-            android:textColor="@color/white" />
+            android:textColor="?attr/colorSurface" />
 
         <Button
             android:id="@+id/btnCancelMotorcycle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/darker_gray"
+            android:backgroundTint="?attr/colorPrimary"
             android:text="@string/cancel"
-            android:textColor="@color/white" />
+            android:textColor="?attr/colorSurface" />
 
     </LinearLayout>
 

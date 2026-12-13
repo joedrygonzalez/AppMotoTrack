@@ -5,7 +5,7 @@
     android:id="@+id/remainders"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_light">
+    android:background="?attr/backgroundColor">
 
     <!-- Título Reminders -->
     <TextView
@@ -16,7 +16,7 @@
         android:layout_marginTop="40dp"
         android:gravity="center_vertical"
         android:text="@string/reminders"
-        android:textColor="?attr/colorOnPrimary"
+        android:textColor="?attr/android:textColorPrimary"
         android:textSize="32sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
@@ -48,10 +48,11 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:textColor="?attr/android:textColorPrimary"
                 android:gravity="center"
                 android:text="@string/help"
                 app:drawableStartCompat="@drawable/ic_help"
-                app:drawableTint="?attr/colorOnSurfaceVariant" />
+                app:drawableTint="@color/icon_color" />
 
         </LinearLayout>
 
@@ -88,46 +89,23 @@
     </androidx.cardview.widget.CardView>
 
     <!-- Botón Añadir Recordatorio -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/CV_addReminder"
+    <Button
+        android:id="@+id/btnAddReminder"
         android:layout_width="0dp"
-        android:layout_height="42dp"
+        android:layout_height="48dp"
         android:layout_marginStart="30dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="30dp"
-        android:clickable="true"
-        android:focusable="true"
-        app:cardBackgroundColor="?attr/colorPrimary"
-        app:cardCornerRadius="12dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:text="@string/add_reminder"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:backgroundTint="?attr/colorPrimary"
+        app:cornerRadius="12dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/CV_searchReminder">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="+ "
-                android:textColor="?attr/colorOnPrimary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/add_reminder"
-                android:textColor="?attr/colorOnPrimary"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-        </LinearLayout>
-
-    </androidx.cardview.widget.CardView>
+        app:layout_constraintTop_toBottomOf="@id/CV_searchReminder" />
 
     <!-- CardView principal -->
     <androidx.cardview.widget.CardView
@@ -143,7 +121,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/CV_addReminder">
+        app:layout_constraintTop_toBottomOf="@id/btnAddReminder">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvReminders"

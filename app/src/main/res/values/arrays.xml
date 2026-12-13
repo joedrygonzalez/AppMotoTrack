@@ -5,4 +5,14 @@
         <item>@string/Catalan</item>
         <item>@string/Spanish</item>
     </string-array>
+
+    <string-array name="type_array">
+        <item>@string/type_sport</item>
+        <item>@string/type_naked</item>
+        <item>@string/type_touring</item>
+        <item>@string/type_scooter</item>
+        <item>@string/type_trail</item>
+        <item>@string/type_custom</item>
+        <item>@string/type_other</item>
+    </string-array>
 </resources>

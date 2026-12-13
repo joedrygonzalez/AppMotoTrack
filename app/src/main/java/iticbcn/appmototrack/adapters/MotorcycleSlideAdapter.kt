@@ -5,6 +5,7 @@ import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
@@ -26,7 +27,9 @@ class MotorcycleSlideAdapter(
         val name: TextView = view.findViewById(R.id.tvMotorcycleName)
     }
 
-    class AddViewHolder(view: View) : RecyclerView.ViewHolder(view)
+    class AddViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val btnAdd: ImageButton = view.findViewById(R.id.btnAddMotorcycle)
+    }
 
     override fun getItemViewType(position: Int): Int {
         return if (position == motorcycles.size) TYPE_ADD else TYPE_MOTORCYCLE
@@ -68,7 +71,7 @@ class MotorcycleSlideAdapter(
         }
 
         if (holder is AddViewHolder) {
-            holder.itemView.setOnClickListener {
+            holder.btnAdd.setOnClickListener {
                 onAddClick()
             }
         }

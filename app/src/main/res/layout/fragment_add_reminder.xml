@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_edit_motorcycle"
@@ -17,14 +16,14 @@
             android:layout_height="4dp"
             android:layout_gravity="center"
             android:layout_marginBottom="16dp"
-            android:background="@color/darker_gray" />
+            android:background="?attr/colorPrimary" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp"
             android:text="@string/add_reminder"
-            android:textColor="@color/black"
+            android:textColor="?attr/android:textColorPrimary"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -33,6 +32,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/subject"
+            android:textColor="?attr/android:textColorPrimary"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -40,6 +40,7 @@
             android:id="@+id/etReminderSubject"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorPrimary"
             android:hint="@string/subject_hint"
             android:importantForAutofill="no"
             android:inputType="textCapSentences" />
@@ -50,6 +51,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/description_optional"
+            android:textColor="?attr/android:textColorPrimary"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -57,6 +59,7 @@
             android:id="@+id/etReminderDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorPrimary"
             android:hint="@string/description_hint"
             android:importantForAutofill="no"
             android:inputType="textMultiLine"
@@ -68,6 +71,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/date"
+            android:textColor="?attr/android:textColorPrimary"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -75,10 +79,11 @@
             android:id="@+id/etReminderDate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorPrimary"
             android:focusable="false"
             android:hint="@string/select_date"
             android:importantForAutofill="no"
-            android:inputType="none" />
+            android:inputType="date" />
 
         <!-- Hora (Opcional) -->
         <TextView
@@ -86,6 +91,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/time_optional"
+            android:textColor="?attr/android:textColorPrimary"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -93,6 +99,7 @@
             android:id="@+id/etReminderTime"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorPrimary"
             android:focusable="false"
             android:hint="@string/select_time"
             android:importantForAutofill="no"
@@ -104,6 +111,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/moto"
+            android:textColor="?attr/android:textColorPrimary"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -111,6 +119,7 @@
             android:id="@+id/etReminderMotorcycle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorPrimary"
             android:hint="@string/moto_hint"
             android:importantForAutofill="no"
             android:inputType="textCapWords" />
@@ -121,17 +130,17 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:backgroundTint="@color/darker_gray"
+            android:backgroundTint="?attr/colorPrimary"
             android:text="@string/save"
-            android:textColor="@color/white" />
+            android:textColor="?attr/colorSurface" />
 
         <Button
             android:id="@+id/btnCancelReminder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/darker_gray"
+            android:backgroundTint="?attr/colorPrimary"
             android:text="@string/cancel"
-            android:textColor="@color/white" />
+            android:textColor="?attr/colorSurface" />
 
     </LinearLayout>
 

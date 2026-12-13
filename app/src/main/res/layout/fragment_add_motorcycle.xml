@@ -15,7 +15,8 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Añadir motocicleta"
+            android:textColor="?attr/android:textColorPrimary"
+            android:text="@string/Add_motorcycle"
             android:textSize="22sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -24,30 +25,35 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Nombre de la moto" />
+            android:textColor="?attr/android:textColorPrimary"
+            android:text="@string/TextMotoName" />
 
         <EditText
             android:id="@+id/etMotorcycleName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Ej. Mi Ninja"
+            android:hint="@string/HintMotoName"
+            android:backgroundTint="?attr/colorPrimary"
             android:inputType="textCapSentences" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Tipo de motocicleta"
+            android:textColor="?attr/android:textColorPrimary"
+            android:text="@string/MotorcyleType"
             android:layout_marginTop="12dp" />
 
         <Spinner
             android:id="@+id/spMotorcycleType"
             android:layout_width="match_parent"
+            android:backgroundTint="?attr/colorPrimary"
             android:layout_height="wrap_content" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Imagen (opcional)"
+            android:textColor="?attr/android:textColorPrimary"
+            android:text="@string/ImageOptionalText"
             android:layout_marginTop="12dp" />
 
         <ImageView
@@ -55,27 +61,31 @@
             android:layout_width="match_parent"
             android:layout_height="150dp"
             android:scaleType="centerInside"
-            android:contentDescription="Imagen de la motocicleta"
+            android:contentDescription="@string/MotoImageDescription"
             android:src="@drawable/r1_sample_img" />
 
         <Button
             android:id="@+id/btnSelectMotorcycleImage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Seleccionar imagen" />
+            android:text="@string/SelectImage" />
 
         <Button
             android:id="@+id/btnSaveNewMotorcycle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Guardar moto"
-            android:layout_marginTop="16dp" />
+            android:backgroundTint="?attr/colorPrimary"
+            android:text="@string/SaveMoto"
+            android:layout_marginTop="16dp"
+            android:textColor="?attr/colorSurface" />
 
         <Button
             android:id="@+id/btnCancelNewMotorcycle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Cancelar" />
+            android:backgroundTint="?attr/colorPrimary"
+            android:text="@string/Cancel"
+            android:textColor="?attr/colorSurface" />
 
     </LinearLayout>
 </ScrollView>

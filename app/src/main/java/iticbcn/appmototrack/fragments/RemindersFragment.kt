@@ -6,6 +6,7 @@ import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.EditText
 import androidx.cardview.widget.CardView
 import androidx.fragment.app.Fragment
@@ -43,7 +44,7 @@ class RemindersFragment : Fragment() {
             (activity as? MainActivity)?.selectFragment(HelpFragment(), -1)
         }
 
-        view.findViewById<CardView>(R.id.CV_addReminder)?.setOnClickListener {
+        view.findViewById<Button>(R.id.btnAddReminder)?.setOnClickListener {
             AddReminderFragment().show(childFragmentManager, "AddReminder")
         }
 

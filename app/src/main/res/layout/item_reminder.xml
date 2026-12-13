@@ -24,7 +24,7 @@
             android:layout_gravity="center_vertical"
             android:contentDescription="@string/CalendarAddIcon"
             android:src="@drawable/ic_calendar_add_on"
-            app:tint="?attr/colorOnSurfaceVariant" />
+            app:tint="@color/icon_color" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -46,7 +46,7 @@
                     android:layout_weight="1"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:textColor="?attr/colorOnPrimary"
+                    android:textColor="?attr/android:textColorPrimary"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     tools:text="Cambio de aceite" />
@@ -56,7 +56,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:textColor="?attr/colorPrimary"
+                    android:textColor="?attr/android:textColorPrimary"
                     android:textSize="12sp"
                     android:textStyle="bold"
                     tools:text="Yamaha YZF-R1" />
@@ -71,7 +71,7 @@
                 android:layout_marginTop="2dp"
                 android:ellipsize="end"
                 android:maxLines="2"
-                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textColor="?attr/android:textColorSecondary"
                 android:textSize="13sp"
                 android:visibility="gone"
                 tools:text="Revisar nivel de aceite y cambiar filtro"
@@ -83,7 +83,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textColor="?attr/android:textColorSecondary"
                 android:textSize="12sp"
                 tools:text="29/11/2026 - 10:30" />
 
